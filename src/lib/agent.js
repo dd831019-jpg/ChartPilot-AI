@@ -50,7 +50,6 @@ function parseFacadeErrors(checkRes) {
   if (!checkRes || checkRes.status === 'error') return null;
   const data = checkRes.result;
   if (!data || typeof data !== 'object') return null;
-  if (data.success === true) return [];
   const rawErrs = data.result?.errors || data.errors || [];
   if (Array.isArray(rawErrs) && rawErrs.length > 0) {
     return rawErrs.map((e) => ({
@@ -58,6 +57,7 @@ function parseFacadeErrors(checkRes) {
       message: e.message || String(e),
     }));
   }
+  if (data.success === true) return [];
   return null;
 }
 
